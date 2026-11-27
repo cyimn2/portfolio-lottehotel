@@ -1,0 +1,68 @@
+/* ===== LOTTE Hotel & Resort — Renewal Proposal (faithful 1920 board) ===== */
+:root{
+  --stage-w: 1920px;
+  --canvas: #eeece8;       /* board inner tone */
+  --outer:  #e4e2dd;       /* margin on monitors wider than 1920 */
+  --ink:#111111;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{ -webkit-text-size-adjust:100%; }
+body{
+  font-family:"Pretendard", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background:var(--outer);
+  color:var(--ink);
+  overflow-x:hidden;
+}
+img{display:block}
+
+/* viewport fills width; frame reserves the (scaled) stage height and centers it */
+.viewport{ width:100%; overflow:hidden; }
+.frame{ position:relative; width:100%; }
+
+/* the fixed 1920 design surface — scaled to fit narrower screens, never upscaled */
+.stage{
+  position:absolute; top:0; left:50%;
+  width:var(--stage-w);
+  transform-origin:top center;
+  transform:translateX(-50%) scale(1);
+  background:var(--canvas);
+}
+
+/* bands: exact-width slices stacked with no gaps -> pixel-faithful board */
+.band{ width:var(--stage-w); height:auto; }
+
+/* ---------------- HEADER ---------------- */
+.header{ position:relative; width:var(--stage-w); height:1080px; overflow:hidden; background:#f0f0f0; }
+.header__video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; background:#f0f0f0; }
+
+/* overlays positioned exactly as the Figma frame (1920-space px) */
+.hd-logo{ position:absolute; left:60px; top:66px; width:259px; height:34px; }
+
+.hd-title{ position:absolute; left:60px; top:244px; display:flex; flex-direction:column; gap:28px; color:var(--ink); }
+.hd-title__name{ font-weight:700; font-size:36px; line-height:1.3; text-transform:uppercase; }
+.hd-title__desc{ font-weight:500; font-size:18px; line-height:1.5; letter-spacing:-0.72px; }
+.hd-title__tag{ font-weight:500; font-size:18px; line-height:1.5; letter-spacing:-0.72px; }
+
+.hd-topdesc{ position:absolute; left:468px; top:70px; width:760px; font-weight:500; font-size:18px; line-height:1.5; letter-spacing:-0.72px; color:var(--ink); }
+
+/* ---------------- motion : scroll reveal ---------------- */
+[data-reveal]{
+  opacity:0;
+  transform:translateY(48px);
+  transition:opacity 1.05s cubic-bezier(.22,.61,.36,1), transform 1.05s cubic-bezier(.22,.61,.36,1);
+  will-change:opacity, transform;
+}
+[data-reveal].in{ opacity:1; transform:none; }
+
+/* header overlays fade in on load */
+.hd-logo, .hd-title, .hd-topdesc{ opacity:0; transform:translateY(16px); animation:hdIn 1s .35s cubic-bezier(.22,.61,.36,1) forwards; }
+.hd-title{ animation-delay:.5s; }
+.hd-topdesc{ animation-delay:.65s; }
+@keyframes hdIn{ to{ opacity:1; transform:none; } }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; }
+  [data-reveal]{ opacity:1 !important; transform:none !important; }
+  .hd-logo,.hd-title,.hd-topdesc{ opacity:1 !important; transform:none !important; }
+}

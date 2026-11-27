@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LOTTE Hotel &amp; Resort — Proposal</title>
+<meta name="description" content="롯데호텔앤리조트 웹사이트 리뉴얼 제안 — warm emotion, beautiful moment." />
+<meta property="og:title" content="LOTTE Hotel & Resort — Proposal" />
+<meta property="og:description" content="warm emotion, beautiful moment — 시간의 흐름을 담은 롯데호텔앤리조트 리뉴얼 제안." />
+<meta property="og:image" content="assets/header-poster.png" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="viewport">
+  <div class="frame" id="frame">
+    <div class="stage" id="stage">
+
+      <!-- ============ HEADER (video visual) ============ -->
+      <header class="header" id="header">
+        <video class="header__video" id="headerVideo"
+               autoplay muted loop playsinline preload="auto"
+               poster="assets/header-poster.png">
+          <source src="assets/header.mp4" type="video/mp4" />
+        </video>
+
+        <!-- overlays, positioned exactly as in Figma -->
+        <img class="hd-logo" src="assets/logo.png" alt="LOTTE Hotels & Resorts" width="259" height="34" />
+
+        <div class="hd-title">
+          <p class="hd-title__name">LOTTE<br />Hotel&amp;resort<br />proposal</p>
+          <p class="hd-title__desc">화면 위 시계의 숫자가 흐르고,<br />오브제의 그림자가 빛의 방향을 따라<br />달라지며 시간의 흐름을 전합니다.</p>
+          <p class="hd-title__tag">Design</p>
+        </div>
+
+        <p class="hd-topdesc">고객의 지난 시간을 기억하고, 앞으로의 시간도 함께한다는 롯데호텔앤리조트 웹사이트 리뉴얼 제안입니다.<br />시계 숫자와 빛에 따라 움직이는 그림자로 시간의 흐름을 보여주고, 부드러운 전환으로 호텔의 온기를 전했습니다.</p>
+      </header>
+
+      <!-- ============ SECTION BANDS (faithful slices) ============ -->
+      <img class="band" data-reveal src="assets/b1.png" alt="warm emotion, beautiful moment — 메인 화면 2종" />
+      <img class="band" data-reveal src="assets/b2.png" alt="live beyond expectations / enriching moments / a journey for inspiration 브랜드 화면" />
+      <img class="band" data-reveal src="assets/b3.png" alt="lotte hotel rewards 화면" />
+      <img class="band" data-reveal src="assets/b4.png" alt="warm emotion, beautiful moment — 타이포그래피" />
+      <img class="band" data-reveal src="assets/b5.png" alt="모바일 화면 목업" />
+      <img class="band" data-reveal src="assets/b6.png" alt="모바일·데스크탑 화면 목업" />
+      <img class="band" data-reveal src="assets/b7.png" alt="a journey for inspiration / lotte hotel 상세 페이지" />
+
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
