@@ -1,56 +1,58 @@
 # LOTTE Hotel &amp; Resort — Website Renewal Proposal
 
-Figma 시안을 **1:1로 퍼블리싱**한 포트폴리오 페이지입니다. 원본 디자인(1920px)을 그대로 코드로 옮기고, 모션을 더했습니다.
+Figma 시안을 **1:1로 퍼블리싱**한 포트폴리오 페이지입니다.
 
-- **기본 1920px 고정** — 더 큰 모니터에서는 1920 레이아웃이 중앙에 유지되고, 좁은 화면에서는 레이아웃 비율 그대로 축소됩니다.
-- **헤더 = 영상(video)** — Figma 헤더 비주얼이 영상 파일이라 `<video>`로 구현했습니다.
-- **모션** — 헤더 영상 자동재생, 섹션별 스크롤 리빌(fade + slide-up).
+- **1920px 기준** — 1920 모니터에서 1:1, 더 큰 모니터에서는 1920 구성이 중앙에 유지되고 좌우로 넘치는 화면(블리드)은 여백까지 자연스럽게 이어집니다. 1920보다 좁은 화면에서는 구성 그대로 비율 축소됩니다.
+- **요소 단위 코딩** — 각 디바이스/브라우저 화면은 **그림자를 포함한 개별 PNG**로, Figma 좌표에 그대로 절대배치했습니다(통짜 슬라이스 없음). 타이틀·헤드라인·캡션은 **텍스트**로 코딩했습니다.
+- **헤더 = 영상** — `assets/header.mp4` (1080p, 2.7MB, 자동재생·루프·무음, 화면에 보일 때만 재생)
 
-## 🎬 헤더 영상 넣기 (중요)
+## 모션 (Plus X 케이스스터디 방식)
 
-헤더 영상은 Figma에서 추출할 수 없어, 영상 파일을 직접 넣어야 합니다.
+[Plus X experience](https://www.plus-ex.com/experience) 상세 페이지와 같은 구성입니다.
 
-1. 헤더 영상 파일을 `assets/header.mp4` 로 저장하세요. (권장: 1920×1080, H.264 mp4, 무음)
-2. 끝입니다. 영상이 없으면 `assets/header-poster.png`(원본 헤더 이미지)가 대신 표시됩니다.
+| Plus X | 이 페이지 |
+| --- | --- |
+| WOW.js + animate.css `fadeInUp` (1s, offset 50) | `IntersectionObserver` + `fadeInUp` 키프레임 — 요소·텍스트 줄마다 한 번씩 opacity 0→1, 50px→0 |
+| GSAP ScrollTrigger로 영상 재생/정지 | `IntersectionObserver`로 헤더 영상 재생/정지 |
+| 부드러운 관성 스크롤 | [Lenis](https://github.com/darkroomengineering/lenis) (CDN, 없어도 페이지는 정상 동작) |
 
-> 세로 비율이 다른 영상도 `object-fit: cover`로 채워집니다. WebM도 쓰려면 `index.html`의 `<video>` 안에 `<source src="assets/header.webm" type="video/webm">`를 추가하세요.
+같은 줄에 있는 화면들은 0.12~0.15초 간격으로 순차 등장합니다. `prefers-reduced-motion` 사용자에게는 모션 없이 바로 보입니다.
 
 ## 로컬 실행
 
-정적 파일이라 서버만 있으면 됩니다.
-
 ```bash
-# 예시
 python -m http.server 8000
-# 브라우저에서 http://localhost:8000
+# http://localhost:8000
 ```
 
 ## GitHub Pages 배포
 
-1. 이 폴더를 GitHub 저장소에 push 합니다.
-2. 저장소 **Settings → Pages → Source**를 `Deploy from a branch`, 브랜치 `main` / 폴더 `/ (root)`로 지정합니다.
-3. 몇 분 뒤 `https://<사용자명>.github.io/<저장소명>/` 에서 확인할 수 있습니다.
-
-`.nojekyll` 파일이 포함되어 있어 GitHub Pages가 파일을 그대로 서빙합니다.
+1. 이 폴더를 GitHub 저장소에 push
+2. **Settings → Pages → Source**: `Deploy from a branch`, `main` / `/ (root)`
+3. `https://<사용자명>.github.io/<저장소명>/` 에서 확인
 
 ## 구조
 
 ```
 .
-├── index.html          # 마크업 (헤더 영상 + 섹션 밴드)
-├── styles.css          # 1920 고정 스테이지 · 헤더 오버레이 · 모션
-├── script.js           # 화면 맞춤 스케일 · 스크롤 리빌 · 영상 재생
+├── index.html      # 마크업 — 모든 요소가 Figma 좌표(--x, --y)로 배치
+├── styles.css      # 1920 스테이지 · 타이포 · fadeInUp 모션
+├── script.js       # 화면 맞춤 스케일 · 리빌 · 영상 재생 제어 · Lenis
 └── assets/
-    ├── header.mp4      # (직접 추가) 헤더 영상
-    ├── header-poster.png
+    ├── header.mp4 / header-poster.png   # 헤더 영상 + 포스터
     ├── logo.png
-    └── b1.png … b7.png # 디자인 섹션 슬라이스
+    ├── s01-main-*.png      # 메인 화면 2종
+    ├── s02-brand-*.png     # 브랜드 화면 3종
+    ├── s03-rewards.png
+    ├── s04-*.png           # 모바일 2 + room package
+    ├── s05-*.png           # 브랜드 소개 + 모바일 3
+    └── s06-detail-*.png    # 상세 페이지 2종
 ```
 
 ## 글꼴
 
-- **Pretendard** — 타이틀·본문 (CDN)
-- 디스플레이 영문 타이포그래피는 원본 시안 이미지에 포함되어 있습니다.
+- **Pretendard** — 타이틀·캡션 (Figma와 동일)
+- 헤드라인 `warm emotion, beautiful moment` — Figma는 **Ogg TRIAL**(상용 폰트의 체험판, 웹 사용 불가)이라 가장 가까운 무료 웹폰트 **Cormorant Garamond**로 대체하고 줄 너비를 Figma에 맞췄습니다. Ogg 웹 라이선스를 구매하면 `styles.css`의 `.bt` `font-family`만 바꾸면 됩니다.
 
 ---
 

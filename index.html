@@ -9,46 +9,93 @@
 <meta property="og:description" content="warm emotion, beautiful moment — 시간의 흐름을 담은 롯데호텔앤리조트 리뉴얼 제안." />
 <meta property="og:image" content="assets/header-poster.png" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&display=swap" />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 <div class="viewport">
   <div class="frame" id="frame">
-    <div class="stage" id="stage">
+    <!-- 1920 x 7723 design surface. Every element below sits at its Figma coordinate. -->
+    <main class="stage" id="stage">
 
-      <!-- ============ HEADER (video visual) ============ -->
-      <header class="header" id="header">
-        <video class="header__video" id="headerVideo"
-               autoplay muted loop playsinline preload="auto"
-               poster="assets/header-poster.png">
+      <!-- ===== HEADER : video visual (Figma: Lotte_Hotel_Laptop_4K) ===== -->
+      <header class="header">
+        <video class="header__video" id="headerVideo" autoplay muted loop playsinline preload="auto" poster="assets/header-poster.png">
           <source src="assets/header.mp4" type="video/mp4" />
         </video>
-
-        <!-- overlays, positioned exactly as in Figma -->
-        <img class="hd-logo" src="assets/logo.png" alt="LOTTE Hotels & Resorts" width="259" height="34" />
-
-        <div class="hd-title">
-          <p class="hd-title__name">LOTTE<br />Hotel&amp;resort<br />proposal</p>
-          <p class="hd-title__desc">화면 위 시계의 숫자가 흐르고,<br />오브제의 그림자가 빛의 방향을 따라<br />달라지며 시간의 흐름을 전합니다.</p>
-          <p class="hd-title__tag">Design</p>
+        <img class="el rv" style="--x:60px;--y:66px;--d:.15s" src="assets/logo.png" width="259" height="34" alt="LOTTE Hotels &amp; Resorts" />
+        <div class="el hd-title" style="--x:60px;--y:244px">
+          <h1 class="hd-title__name"><span class="ln rv" style="--d:.3s">LOTTE</span><span class="ln rv" style="--d:.38s">Hotel&amp;resort</span><span class="ln rv" style="--d:.46s">proposal</span></h1>
+          <p class="hd-title__desc"><span class="ln rv" style="--d:.6s">화면 위 시계의 숫자가 흐르고,</span><span class="ln rv" style="--d:.66s">오브제의 그림자가 빛의 방향을 따라</span><span class="ln rv" style="--d:.72s">달라지며 시간의 흐름을 전합니다.</span></p>
+          <p class="hd-title__tag"><span class="ln rv" style="--d:.84s">Design</span></p>
         </div>
-
-        <p class="hd-topdesc">고객의 지난 시간을 기억하고, 앞으로의 시간도 함께한다는 롯데호텔앤리조트 웹사이트 리뉴얼 제안입니다.<br />시계 숫자와 빛에 따라 움직이는 그림자로 시간의 흐름을 보여주고, 부드러운 전환으로 호텔의 온기를 전했습니다.</p>
       </header>
 
-      <!-- ============ SECTION BANDS (faithful slices) ============ -->
-      <img class="band" data-reveal src="assets/b1.png" alt="warm emotion, beautiful moment — 메인 화면 2종" />
-      <img class="band" data-reveal src="assets/b2.png" alt="live beyond expectations / enriching moments / a journey for inspiration 브랜드 화면" />
-      <img class="band" data-reveal src="assets/b3.png" alt="lotte hotel rewards 화면" />
-      <img class="band" data-reveal src="assets/b4.png" alt="warm emotion, beautiful moment — 타이포그래피" />
-      <img class="band" data-reveal src="assets/b5.png" alt="모바일 화면 목업" />
-      <img class="band" data-reveal src="assets/b6.png" alt="모바일·데스크탑 화면 목업" />
-      <img class="band" data-reveal src="assets/b7.png" alt="a journey for inspiration / lotte hotel 상세 페이지" />
+      <!-- ===== big type (live text) ===== -->
+      <h2 class="bigtype" aria-label="warm emotion, beautiful moment">
+        <span class="el bt bt--s rv" style="--x:902.53px;--y:2916px">warm</span>
+        <span class="el bt bt--s rv" style="--x:902.53px;--y:2976.39px;--d:.12s">emotion,</span>
+        <span class="el bt bt--l rv" style="--x:656px;--y:3038.02px;--d:.24s">beautiful</span>
+        <span class="el bt bt--l rv" style="--x:818.49px;--y:3116.46px;--d:.36s">moment</span>
+      </h2>
 
-    </div>
+      <!-- ===== brand screens : 3 cards ===== -->
+      <img class="el shot rv" style="--x:-610px;--y:1584px" src="assets/s02-brand-a.png" width="1481" height="1016" alt="live beyond expectations — 시그니엘 브랜드 화면" />
+      <img class="el shot rv" style="--x:430px;--y:1584px;--d:.15s" src="assets/s02-brand-b.png" width="1481" height="1015" alt="enriching moments at global destination — 롯데호텔 브랜드 화면" />
+      <img class="el shot rv" style="--x:1470px;--y:1584px;--d:.3s" src="assets/s02-brand-c.png" width="1112" height="1016" alt="a journey for inspiration — L7 호텔 브랜드 화면" />
+
+      <!-- ===== rewards ===== -->
+      <img class="el shot rv" style="--x:431px;--y:2209px" src="assets/s03-rewards.png" width="1481" height="1016" alt="lotte hotel rewards 화면" />
+
+      <!-- ===== caption : sliding ===== -->
+      <p class="el cap cap--30" style="--x:607px;--y:3300px;width:707px">
+        <span class="ln rv">좌우 슬라이딩으로 호텔 브랜드의 장면을 잇고,</span>
+        <span class="ln rv" style="--d:.1s">모바일에서도 같은 색감과 타이포그래피로 분위기를 이어갑니다.</span>
+      </p>
+
+      <!-- ===== mobile + room/package ===== -->
+      <img class="el shot rv" style="--x:146px;--y:3520px" src="assets/s04-phone-a.png" width="307" height="603" alt="모바일 메인 화면" />
+      <img class="el shot rv" style="--x:465px;--y:3520px;--d:.12s" src="assets/s04-phone-b.png" width="307" height="603" alt="모바일 브랜드 화면" />
+      <img class="el shot rv" style="--x:775px;--y:3509px;--d:.24s" src="assets/s04-pc.png" width="1283" height="832" alt="room package &amp; offers 화면" />
+
+      <img class="el shot rv" style="--x:-48px;--y:4131px" src="assets/s05-pc.png" width="1482" height="1017" alt="브랜드 소개 화면" />
+      <img class="el shot rv" style="--x:1021px;--y:4158px;--d:.12s" src="assets/s05-phone-a.png" width="307" height="603" alt="모바일 room package 화면" />
+      <img class="el shot rv" style="--x:1340px;--y:4158px;--d:.24s" src="assets/s05-phone-b.png" width="307" height="603" alt="모바일 rewards 화면" />
+      <img class="el shot rv" style="--x:1659px;--y:4158px;--d:.36s" src="assets/s05-phone-c.png" width="307" height="603" alt="모바일 상세 화면" />
+
+      <!-- ===== main screens : 2 laptops (overlaps header bottom, as in Figma) ===== -->
+      <img class="el shot rv" style="--x:-80px;--y:964px" src="assets/s01-main-a.png" width="1465" height="1001" alt="warm emotion, beautiful moment — 메인 화면" />
+      <img class="el shot rv" style="--x:982px;--y:982px;--d:.15s" src="assets/s01-main-b.png" width="1278" height="827" alt="warm emotion, beautiful moment — 메인 스크롤 화면" />
+
+      <!-- ===== header top description (z-order follows Figma) ===== -->
+      <p class="el hd-topdesc" style="--x:468px;--y:70px">
+        <span class="ln rv" style="--d:.5s">고객의 지난 시간을 기억하고, 앞으로의 시간도 함께한다는 롯데호텔앤리조트 웹사이트 리뉴얼 제안입니다.</span>
+        <span class="ln rv" style="--d:.58s">시계 숫자와 빛에 따라 움직이는 그림자로 시간의 흐름을 보여주고, 부드러운 전환으로 호텔의 온기를 전했습니다.</span>
+      </p>
+
+      <!-- ===== detail pages ===== -->
+      <img class="el shot rv" style="--x:55px;--y:5078px" src="assets/s06-detail-a.png" width="1197" height="2645" alt="a journey for inspiration 상세 페이지" />
+      <img class="el shot rv" style="--x:960px;--y:5078px;--d:.15s" src="assets/s06-detail-b.png" width="1197" height="2358" alt="L7 호텔 상세 페이지" />
+
+      <!-- ===== captions ===== -->
+      <p class="el cap cap--28" style="--x:599px;--y:4877px;width:723px">
+        <span class="ln rv">메인에서 마주한 따뜻한 분위기가 브랜드 상세까지 이어지도록</span>
+        <span class="ln rv" style="--d:.1s">넓은 여백과 세리프 타이포그래피, 공간 사진을 일관되게 사용했습니다.</span>
+      </p>
+      <p class="el cap cap--18" style="--x:1500px;--y:2305px">
+        <span class="ln rv">따뜻한 베이지 톤과 커피잔을 감싼 손을</span>
+        <span class="ln rv" style="--d:.08s">담아, 호텔에서 누리는 여유를</span>
+        <span class="ln rv" style="--d:.16s">리워즈 화면까지 이어갔습니다.</span>
+      </p>
+
+    </main>
   </div>
 </div>
-<script src="script.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="script.js" defer></script>
 </body>
 </html>

@@ -1,68 +1,79 @@
-/* ===== LOTTE Hotel & Resort — Renewal Proposal (faithful 1920 board) ===== */
+/* ===== LOTTE Hotel & Resort — Renewal Proposal (Figma 1:1, 1920 base) ===== */
 :root{
-  --stage-w: 1920px;
-  --canvas: #eeece8;       /* board inner tone */
-  --outer:  #e4e2dd;       /* margin on monitors wider than 1920 */
-  --ink:#111111;
+  --stage-w:1920px;
+  --stage-h:7723px;
+  --bg:#e3e3e3;          /* Figma frame fill */
+  --ink:#111;
+  --type:#897766;        /* big type colour */
+  --ease-out:cubic-bezier(.215,.61,.355,1);
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-html{ -webkit-text-size-adjust:100%; }
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
 body{
-  font-family:"Pretendard", system-ui, -apple-system, "Segoe UI", sans-serif;
-  background:var(--outer);
+  background:var(--bg);
   color:var(--ink);
+  font-family:"Pretendard",system-ui,-apple-system,"Segoe UI",sans-serif;
   overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
 }
-img{display:block}
+img{display:block;max-width:none}
 
-/* viewport fills width; frame reserves the (scaled) stage height and centers it */
-.viewport{ width:100%; overflow:hidden; }
-.frame{ position:relative; width:100%; }
+/* viewport clips horizontally (screens bleed off-edge like Figma); frame reserves scaled height */
+.viewport{width:100%;overflow:hidden}
+.frame{position:relative;width:100%;height:var(--stage-h)}
 
-/* the fixed 1920 design surface — scaled to fit narrower screens, never upscaled */
+/* fixed 1920 design surface: centred, never upscaled, scaled down on narrower screens */
 .stage{
-  position:absolute; top:0; left:50%;
-  width:var(--stage-w);
-  transform-origin:top center;
-  transform:translateX(-50%) scale(1);
-  background:var(--canvas);
+  position:absolute;top:0;left:50%;
+  width:var(--stage-w);height:var(--stage-h);
+  margin-left:calc(var(--stage-w) / -2);
+  transform-origin:50% 0;
+  background:var(--bg);
 }
 
-/* bands: exact-width slices stacked with no gaps -> pixel-faithful board */
-.band{ width:var(--stage-w); height:auto; }
+/* every element sits at its Figma coordinate */
+.el{position:absolute;left:var(--x);top:var(--y)}
+.shot{pointer-events:none;user-select:none}
 
-/* ---------------- HEADER ---------------- */
-.header{ position:relative; width:var(--stage-w); height:1080px; overflow:hidden; background:#f0f0f0; }
-.header__video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; background:#f0f0f0; }
+/* ---------- header (video) ---------- */
+.header{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#f0f0f0}
+.header__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#f0f0f0}
 
-/* overlays positioned exactly as the Figma frame (1920-space px) */
-.hd-logo{ position:absolute; left:60px; top:66px; width:259px; height:34px; }
+.hd-title{display:flex;flex-direction:column;gap:28px;width:338px;color:var(--ink)}
+.hd-title__name{font-weight:700;font-size:36px;line-height:1.3;text-transform:uppercase}
+.hd-title__desc,.hd-title__tag{font-weight:500;font-size:18px;line-height:1.5;letter-spacing:-.72px}
+.hd-topdesc{font-weight:500;font-size:18px;line-height:1.5;letter-spacing:-.72px;color:var(--ink);white-space:nowrap}
 
-.hd-title{ position:absolute; left:60px; top:244px; display:flex; flex-direction:column; gap:28px; color:var(--ink); }
-.hd-title__name{ font-weight:700; font-size:36px; line-height:1.3; text-transform:uppercase; }
-.hd-title__desc{ font-weight:500; font-size:18px; line-height:1.5; letter-spacing:-0.72px; }
-.hd-title__tag{ font-weight:500; font-size:18px; line-height:1.5; letter-spacing:-0.72px; }
+.ln{display:block}
 
-.hd-topdesc{ position:absolute; left:468px; top:70px; width:760px; font-weight:500; font-size:18px; line-height:1.5; letter-spacing:-0.72px; color:var(--ink); }
-
-/* ---------------- motion : scroll reveal ---------------- */
-[data-reveal]{
-  opacity:0;
-  transform:translateY(48px);
-  transition:opacity 1.05s cubic-bezier(.22,.61,.36,1), transform 1.05s cubic-bezier(.22,.61,.36,1);
-  will-change:opacity, transform;
+/* ---------- big type (Figma: Ogg TRIAL → Cormorant Garamond, fitted to Figma line widths) ---------- */
+.bigtype{font-weight:normal}
+.bt{
+  font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;
+  color:var(--type);white-space:nowrap;
 }
-[data-reveal].in{ opacity:1; transform:none; }
+/* sizes fitted so each line matches the Figma line width; line boxes keep Figma heights */
+.bt--s{font-size:90.8px;line-height:119.53px}   /* Figma 79.687px, lh 1.5 */
+.bt--l{font-size:132.8px;line-height:177.43px}  /* Figma 118.285px, lh 1.5 */
 
-/* header overlays fade in on load */
-.hd-logo, .hd-title, .hd-topdesc{ opacity:0; transform:translateY(16px); animation:hdIn 1s .35s cubic-bezier(.22,.61,.36,1) forwards; }
-.hd-title{ animation-delay:.5s; }
-.hd-topdesc{ animation-delay:.65s; }
-@keyframes hdIn{ to{ opacity:1; transform:none; } }
+/* ---------- captions ---------- */
+.cap{color:#000;white-space:nowrap;line-height:1.5}
+.cap--30{font-weight:500;font-size:30px;letter-spacing:-1.2px;text-align:center}
+.cap--28{font-weight:500;font-size:28px;letter-spacing:-1.12px;text-align:center}
+.cap--18{font-weight:400;font-size:18px;letter-spacing:-.72px}
 
-@media (prefers-reduced-motion: reduce){
-  *{ animation:none !important; }
-  [data-reveal]{ opacity:1 !important; transform:none !important; }
-  .hd-logo,.hd-title,.hd-topdesc{ opacity:1 !important; transform:none !important; }
+/* ---------- motion : Plus X style (WOW.js + animate.css fadeInUp) ---------- */
+/* hidden until revealed; each element/line enters once: opacity 0→1, 50px→0, 1s */
+.rv{opacity:0;will-change:opacity,transform}
+.rv.is-in{animation:fadeInUp 1s var(--ease-out) var(--d,0s) both}
+@keyframes fadeInUp{
+  from{opacity:0;transform:translate3d(0,50px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1}
+  .rv.is-in{animation:none}
 }
