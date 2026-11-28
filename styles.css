@@ -1,10 +1,9 @@
 /* ===== LOTTE Hotel & Resort — Renewal Proposal (Figma 1:1, 1920 base) ===== */
 :root{
   --stage-w:1920px;
-  --stage-h:7723px;
+  --stage-h:7263px;
   --bg:#e3e3e3;          /* Figma frame fill */
   --ink:#111;
-  --type:#897766;        /* big type colour */
   --ease-out:cubic-bezier(.215,.61,.355,1);
 }
 
@@ -47,16 +46,6 @@ img{display:block;max-width:none}
 .hd-topdesc{font-weight:500;font-size:18px;line-height:1.5;letter-spacing:-.72px;color:var(--ink);white-space:nowrap}
 
 .ln{display:block}
-
-/* ---------- big type (Figma: Ogg TRIAL → Cormorant Garamond, fitted to Figma line widths) ---------- */
-.bigtype{font-weight:normal}
-.bt{
-  font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;
-  color:var(--type);white-space:nowrap;
-}
-/* sizes fitted so each line matches the Figma line width; line boxes keep Figma heights */
-.bt--s{font-size:90.8px;line-height:119.53px}   /* Figma 79.687px, lh 1.5 */
-.bt--l{font-size:132.8px;line-height:177.43px}  /* Figma 118.285px, lh 1.5 */
 
 /* ---------- captions ---------- */
 .cap{color:#000;white-space:nowrap;line-height:1.5}

@@ -52,7 +52,11 @@ python -m http.server 8000
 ## 글꼴
 
 - **Pretendard** — 타이틀·캡션 (Figma와 동일)
-- 헤드라인 `warm emotion, beautiful moment` — Figma는 **Ogg TRIAL**(상용 폰트의 체험판, 웹 사용 불가)이라 가장 가까운 무료 웹폰트 **Cormorant Garamond**로 대체하고 줄 너비를 Figma에 맞췄습니다. Ogg 웹 라이선스를 구매하면 `styles.css`의 `.bt` `font-family`만 바꾸면 됩니다.
+
+## 화면 이미지
+
+- Figma에서 그림자까지 포함해 내보낸 PNG를 Figma 좌표 그대로 배치합니다.
+- 1920 밖으로 넘치는 화면(브랜드 3종의 좌·우, 상단 오른쪽 랩탑)은 Figma 내보내기가 1920에서 잘리기 때문에, 원본 화면 이미지에 Figma의 테두리·라운드·5단 그림자 값을 그대로 적용해 잘리지 않은 PNG로 만들었습니다. 큰 모니터에서도 그림자가 끊기지 않습니다.
 
 ---
 

@@ -9,16 +9,13 @@
 <meta property="og:description" content="warm emotion, beautiful moment — 시간의 흐름을 담은 롯데호텔앤리조트 리뉴얼 제안." />
 <meta property="og:image" content="assets/header-poster.png" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&display=swap" />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 <div class="viewport">
   <div class="frame" id="frame">
-    <!-- 1920 x 7723 design surface. Every element below sits at its Figma coordinate. -->
+    <!-- 1920 x 7263 design surface. Every element sits at its Figma coordinate, in Figma layer order. -->
     <main class="stage" id="stage">
 
       <!-- ===== HEADER : video visual (Figma: Lotte_Hotel_Laptop_4K) ===== -->
@@ -26,62 +23,55 @@
         <video class="header__video" id="headerVideo" autoplay muted loop playsinline preload="auto" poster="assets/header-poster.png">
           <source src="assets/header.mp4" type="video/mp4" />
         </video>
-        <img class="el rv" style="--x:60px;--y:66px;--d:.15s" src="assets/logo.png" width="259" height="34" alt="LOTTE Hotels &amp; Resorts" />
         <div class="el hd-title" style="--x:60px;--y:244px">
           <h1 class="hd-title__name"><span class="ln rv" style="--d:.3s">LOTTE</span><span class="ln rv" style="--d:.38s">Hotel&amp;resort</span><span class="ln rv" style="--d:.46s">proposal</span></h1>
           <p class="hd-title__desc"><span class="ln rv" style="--d:.6s">화면 위 시계의 숫자가 흐르고,</span><span class="ln rv" style="--d:.66s">오브제의 그림자가 빛의 방향을 따라</span><span class="ln rv" style="--d:.72s">달라지며 시간의 흐름을 전합니다.</span></p>
           <p class="hd-title__tag"><span class="ln rv" style="--d:.84s">Design</span></p>
         </div>
+        <img class="el rv" style="--x:60px;--y:66px;--d:.15s" src="assets/logo.png" width="259" height="34" alt="LOTTE Hotels &amp; Resorts" />
       </header>
 
-      <!-- ===== big type (live text) ===== -->
-      <h2 class="bigtype" aria-label="warm emotion, beautiful moment">
-        <span class="el bt bt--s rv" style="--x:902.53px;--y:2916px">warm</span>
-        <span class="el bt bt--s rv" style="--x:902.53px;--y:2976.39px;--d:.12s">emotion,</span>
-        <span class="el bt bt--l rv" style="--x:656px;--y:3038.02px;--d:.24s">beautiful</span>
-        <span class="el bt bt--l rv" style="--x:818.49px;--y:3116.46px;--d:.36s">moment</span>
-      </h2>
-
-      <!-- ===== brand screens : 3 cards ===== -->
-      <img class="el shot rv" style="--x:-610px;--y:1584px" src="assets/s02-brand-a.png" width="1481" height="1016" alt="live beyond expectations — 시그니엘 브랜드 화면" />
-      <img class="el shot rv" style="--x:430px;--y:1584px;--d:.15s" src="assets/s02-brand-b.png" width="1481" height="1015" alt="enriching moments at global destination — 롯데호텔 브랜드 화면" />
-      <img class="el shot rv" style="--x:1470px;--y:1584px;--d:.3s" src="assets/s02-brand-c.png" width="1112" height="1016" alt="a journey for inspiration — L7 호텔 브랜드 화면" />
+      <!-- ===== brand screens : 3 cards (left/right bleed off the 1920 edge) ===== -->
+      <img class="el shot rv" style="--x:-455px;--y:1594px" src="assets/s02-brand-a.png" width="1238" height="812" alt="live beyond expectations — 시그니엘 브랜드 화면" />
+      <img class="el shot rv" style="--x:474px;--y:1588px;--d:.15s" src="assets/s02-brand-b.png" width="1358" height="931" alt="enriching moments at global destination — 롯데호텔 브랜드 화면" />
+      <img class="el shot rv" style="--x:1416px;--y:1594px;--d:.3s" src="assets/s02-brand-c.png" width="1238" height="812" alt="a journey for inspiration — L7 호텔 브랜드 화면" />
 
       <!-- ===== rewards ===== -->
-      <img class="el shot rv" style="--x:431px;--y:2209px" src="assets/s03-rewards.png" width="1481" height="1016" alt="lotte hotel rewards 화면" />
+      <img class="el shot rv" style="--x:471px;--y:2209px" src="assets/s03-rewards.png" width="1400" height="970" alt="lotte hotel rewards 화면" />
 
       <!-- ===== caption : sliding ===== -->
-      <p class="el cap cap--30" style="--x:607px;--y:3300px;width:707px">
+      <p class="el cap cap--30" style="--x:607px;--y:2900px;width:707px">
         <span class="ln rv">좌우 슬라이딩으로 호텔 브랜드의 장면을 잇고,</span>
         <span class="ln rv" style="--d:.1s">모바일에서도 같은 색감과 타이포그래피로 분위기를 이어갑니다.</span>
       </p>
 
       <!-- ===== mobile + room/package ===== -->
-      <img class="el shot rv" style="--x:146px;--y:3520px" src="assets/s04-phone-a.png" width="307" height="603" alt="모바일 메인 화면" />
-      <img class="el shot rv" style="--x:465px;--y:3520px;--d:.12s" src="assets/s04-phone-b.png" width="307" height="603" alt="모바일 브랜드 화면" />
-      <img class="el shot rv" style="--x:775px;--y:3509px;--d:.24s" src="assets/s04-pc.png" width="1283" height="832" alt="room package &amp; offers 화면" />
+      <img class="el shot rv" style="--x:147px;--y:3151px" src="assets/s04-phone-a.png" width="282" height="554" alt="모바일 메인 화면" />
+      <img class="el shot rv" style="--x:445px;--y:3151px;--d:.12s" src="assets/s04-phone-b.png" width="282" height="554" alt="모바일 브랜드 화면" />
+      <img class="el shot rv" style="--x:734px;--y:3140px;--d:.24s" src="assets/s04-pc.png" width="1187" height="786" alt="room package &amp; offers 화면" />
 
-      <img class="el shot rv" style="--x:-48px;--y:4131px" src="assets/s05-pc.png" width="1482" height="1017" alt="브랜드 소개 화면" />
-      <img class="el shot rv" style="--x:1021px;--y:4158px;--d:.12s" src="assets/s05-phone-a.png" width="307" height="603" alt="모바일 room package 화면" />
-      <img class="el shot rv" style="--x:1340px;--y:4158px;--d:.24s" src="assets/s05-phone-b.png" width="307" height="603" alt="모바일 rewards 화면" />
-      <img class="el shot rv" style="--x:1659px;--y:4158px;--d:.36s" src="assets/s05-phone-c.png" width="307" height="603" alt="모바일 상세 화면" />
+      <!-- ===== brand intro + mobile ===== -->
+      <img class="el shot rv" style="--x:23px;--y:3761px" src="assets/s05-pc.png" width="1401" height="971" alt="브랜드 소개 화면" />
+      <img class="el shot rv" style="--x:1013px;--y:3789px;--d:.12s" src="assets/s05-phone-a.png" width="282" height="554" alt="모바일 room package 화면" />
+      <img class="el shot rv" style="--x:1311px;--y:3789px;--d:.24s" src="assets/s05-phone-b.png" width="282" height="554" alt="모바일 rewards 화면" />
+      <img class="el shot rv" style="--x:1609px;--y:3789px;--d:.36s" src="assets/s05-phone-c.png" width="282" height="554" alt="모바일 상세 화면" />
 
-      <!-- ===== main screens : 2 laptops (overlaps header bottom, as in Figma) ===== -->
-      <img class="el shot rv" style="--x:-80px;--y:964px" src="assets/s01-main-a.png" width="1465" height="1001" alt="warm emotion, beautiful moment — 메인 화면" />
-      <img class="el shot rv" style="--x:982px;--y:982px;--d:.15s" src="assets/s01-main-b.png" width="1278" height="827" alt="warm emotion, beautiful moment — 메인 스크롤 화면" />
+      <!-- ===== main screens : 2 laptops (overlap the header bottom, as in Figma) ===== -->
+      <img class="el shot rv" style="--x:7px;--y:968px" src="assets/s01-main-a.png" width="1344" height="918" alt="warm emotion, beautiful moment — 메인 화면" />
+      <img class="el shot rv" style="--x:961px;--y:988px;--d:.15s" src="assets/s01-main-b.png" width="1101" height="687" alt="warm emotion, beautiful moment — 메인 스크롤 화면" />
 
-      <!-- ===== header top description (z-order follows Figma) ===== -->
+      <!-- ===== header top description ===== -->
       <p class="el hd-topdesc" style="--x:468px;--y:70px">
         <span class="ln rv" style="--d:.5s">고객의 지난 시간을 기억하고, 앞으로의 시간도 함께한다는 롯데호텔앤리조트 웹사이트 리뉴얼 제안입니다.</span>
         <span class="ln rv" style="--d:.58s">시계 숫자와 빛에 따라 움직이는 그림자로 시간의 흐름을 보여주고, 부드러운 전환으로 호텔의 온기를 전했습니다.</span>
       </p>
 
       <!-- ===== detail pages ===== -->
-      <img class="el shot rv" style="--x:55px;--y:5078px" src="assets/s06-detail-a.png" width="1197" height="2645" alt="a journey for inspiration 상세 페이지" />
-      <img class="el shot rv" style="--x:960px;--y:5078px;--d:.15s" src="assets/s06-detail-b.png" width="1197" height="2358" alt="L7 호텔 상세 페이지" />
+      <img class="el shot rv" style="--x:55px;--y:4675px" src="assets/s06-detail-a.png" width="1197" height="2645" alt="a journey for inspiration 상세 페이지" />
+      <img class="el shot rv" style="--x:960px;--y:4675px;--d:.15s" src="assets/s06-detail-b.png" width="1197" height="2358" alt="L7 호텔 상세 페이지" />
 
       <!-- ===== captions ===== -->
-      <p class="el cap cap--28" style="--x:599px;--y:4877px;width:723px">
+      <p class="el cap cap--28" style="--x:599px;--y:4455px;width:723px">
         <span class="ln rv">메인에서 마주한 따뜻한 분위기가 브랜드 상세까지 이어지도록</span>
         <span class="ln rv" style="--d:.1s">넓은 여백과 세리프 타이포그래피, 공간 사진을 일관되게 사용했습니다.</span>
       </p>

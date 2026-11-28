@@ -1,7 +1,7 @@
 /* LOTTE Hotel & Resort — Figma 1:1 (1920) + Plus X style motion */
 (function () {
   'use strict';
-  var STAGE_W = 1920, STAGE_H = 7723;
+  var STAGE_W = 1920, STAGE_H = 7263;
   var stage = document.getElementById('stage');
   var frame = document.getElementById('frame');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
